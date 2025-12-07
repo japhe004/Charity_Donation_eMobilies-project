@@ -1,0 +1,118 @@
+{% extends 'donor/donorbase.html' %}
+{% block content %}
+{% load widget_tweaks %}
+{% load static %}
+
+<head>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i" 
+          rel="stylesheet">
+    <link href="{% static "css/main.css" %}" rel="stylesheet" media="all">
+
+    <style>
+        /* Zoom-in hover effect */
+        .card-5 {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-5:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+        }
+
+        /* Extra smooth zoom on input focus */
+        .input--style-5 {
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .input--style-5:focus {
+            transform: scale(1.01);
+            border-color: #28a745;
+        }
+    </style>
+</head>
+
+<div class="page-wrapper bg-gra-03 p-t-45 p-b-50">
+    <div class="wrapper wrapper--w790">
+        <div style="margin-left: 70px;" class="card card-5">
+
+            <div class="card-heading">
+                <h2 class="title">MAKE Your REQUEST</h2>
+            </div>
+
+            <div class="card-body">
+                <form method="POST" autocomplete="off" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="form-row">
+                        <div class="name">Recipient Name</div>
+                        <div class="value">
+                            <div class="input-group">
+                                {% render_field request_form.patient_name|attr:'required:true'|attr:'placeholder:Enter recipient name' class="input--style-5" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="name">Recipient Age</div>
+                        <div class="value">
+                            <div class="input-group">
+                                {% render_field request_form.patient_age|attr:'required:true'|attr:'placeholder:Enter recipient age' class="input--style-5" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="name">Reason</div>
+                        <div class="value">
+                            <div class="input-group">
+                                {% render_field request_form.reason|attr:'required:true'|attr:'placeholder:State the reason' class="input--style-5" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="name">Item Required</div>
+                        <div class="value">
+                            <div class="input-group">
+                                <div class="rs-select2 js-select-simple select--no-search">
+                                    <select name="bloodgroup" class="form-control">
+                                        <option disabled selected>Please Select</option>
+                                        <option>O+</option>
+                                        <option>O-</option>
+                                        <option>A+</option>
+                                        <option>A-</option>
+                                        <option>B+</option>
+                                        <option>B-</option>
+                                        <option>AB+</option>
+                                        <option>AB-</option>
+                                    </select>
+                                    <div class="select-dropdown"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="name">Quantity Required</div>
+                        <div class="value">
+                            <div class="input-group">
+                                {% render_field request_form.unit|attr:'required:true'|attr:'placeholder:Enter quantity required' class="input--style-5" %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn--radius-2 btn-success" type="submit">
+                            REQUEST
+                        </button>
+                    </div>
+                </form>
+                <br>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

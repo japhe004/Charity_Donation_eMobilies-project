@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+
+<head>
+    <style>
+        .xyz{
+          height: 540px;
+          width: 100%;
+          margin-bottom: 0px;
+          background-image: url('{% static "image/charity_home.png" %}');
+          background-size: cover;
+          background-repeat: no-repeat;
+        }
+      </style>
+      
+</head>
+
+
+<body>
+  {% include "blood/navbar.html" %}
+<br>
+<section id="section-jumbotron" style="margin-bottom: 0px;" class="jumbotron jumbotron-fluid d-flex justify-content-center align-items-center xyz">
+    <div class="container text-center">
+        <br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     
+      
+      <br><br><br><br>
+      
+    </div>  
+  </section>
+
+
+  <div class="jumbotron" style="margin-top: 0px;margin-bottom: 0px;">
+
+    <p class="lead text-center">Welcome! Together, we’re creating milestones of hope for university students, street boys, and vulnerable individuals in need of meals and basic essentials. Every contribution you make helps someone stay nourished, supported, and one step closer to a better future.
+
+      </p>
+    
+    <p class="text-center"><marquee behavior="alternate" direction="">- Available Features: Recipient Login, Donor Login, Admin Login -</marquee></p>
+    
+  </div>
+  {% include "blood/footer.html" %}
+
+
+</body>
+
+</html>
