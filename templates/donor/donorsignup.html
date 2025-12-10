@@ -53,6 +53,14 @@
             </div>
 
             <div class="card-body">
+                {% if userForm.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {% for error in userForm.non_field_errors %}
+                            <strong>Error:</strong> {{ error }}<br>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
                 <form method="POST" autocomplete="off" enctype="multipart/form-data">
                     {% csrf_token %}
 
@@ -62,6 +70,9 @@
                             <div class="input-group">
                                 {% render_field userForm.first_name|attr:'required:true'|attr:'placeholder:Enter first name' class="input--style-5" %}
                             </div>
+                            {% if userForm.first_name.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ userForm.first_name.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -71,6 +82,9 @@
                             <div class="input-group">
                                 {% render_field userForm.last_name|attr:'required:true'|attr:'placeholder:Enter last name' class="input--style-5" %}
                             </div>
+                            {% if userForm.last_name.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ userForm.last_name.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -80,6 +94,9 @@
                             <div class="input-group">
                                 {% render_field userForm.username|attr:'required:true'|attr:'placeholder:Choose a username' class="input--style-5" %}
                             </div>
+                            {% if userForm.username.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ userForm.username.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -89,28 +106,21 @@
                             <div class="input-group">
                                 {% render_field userForm.password|attr:'required:true'|attr:'placeholder:Enter password' class="input--style-5" %}
                             </div>
+                            {% if userForm.password.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ userForm.password.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
                     <div class="form-row">
-                        <div class="name">Blood Group</div>
+                        <div class="name">Item Donated</div>
                         <div class="value">
                             <div class="input-group">
-                                <div class="rs-select2 js-select-simple select--no-search">
-                                    <select name="bloodgroup" class="form-control">
-                                        <option disabled selected>Please Select</option>
-                                        <option>O+</option>
-                                        <option>O-</option>
-                                        <option>A+</option>
-                                        <option>A-</option>
-                                        <option>B+</option>
-                                        <option>B-</option>
-                                        <option>AB+</option>
-                                        <option>AB-</option>
-                                    </select>
-                                    <div class="select-dropdown"></div>
-                                </div>
+                                {% render_field donorForm.bloodgroup class="form-control" %}
                             </div>
+                            {% if donorForm.bloodgroup.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ donorForm.bloodgroup.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -120,6 +130,9 @@
                             <div class="input-group">
                                 {% render_field donorForm.address|attr:'required:true'|attr:'placeholder:Enter your address' class="input--style-5" %}
                             </div>
+                            {% if donorForm.address.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ donorForm.address.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -129,6 +142,9 @@
                             <div class="input-group">
                                 {% render_field donorForm.mobile|attr:'required:true'|attr:'placeholder:Enter phone number' class="input--style-5" %}
                             </div>
+                            {% if donorForm.mobile.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ donorForm.mobile.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -138,6 +154,9 @@
                             <div class="input-group">
                                 {% render_field donorForm.profile_pic|attr:'required:true' class="input--style-5" %}
                             </div>
+                            {% if donorForm.profile_pic.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ donorForm.profile_pic.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 

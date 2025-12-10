@@ -73,6 +73,14 @@ outcome
                 <h2 class="title">Recipient Registration</h2>
             </div>
             <div class="card-body">
+                {% if userForm.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {% for error in userForm.non_field_errors %}
+                            <strong>Error:</strong> {{ error }}<br>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
                 <form method="POST" autocomplete="off" enctype="multipart/form-data">
                     {% csrf_token %}
 
@@ -82,6 +90,9 @@ outcome
                             <div class="input-group">
                                 {% render_field userForm.first_name|attr:'required:true' class="input--style-5" placeholder="Enter your first name" %}
                             </div>
+                            {% if userForm.first_name.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ userForm.first_name.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -91,6 +102,9 @@ outcome
                             <div class="input-group">
                                 {% render_field userForm.last_name|attr:'required:true' class="input--style-5" placeholder="Enter your last name" %}
                             </div>
+                            {% if userForm.last_name.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ userForm.last_name.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -100,6 +114,9 @@ outcome
                             <div class="input-group">
                                 {% render_field userForm.username|attr:'required:true' class="input--style-5" placeholder="Choose a username" %}
                             </div>
+                            {% if userForm.username.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ userForm.username.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -109,6 +126,9 @@ outcome
                             <div class="input-group">
                                 {% render_field userForm.password|attr:'required:true' class="input--style-5" placeholder="Create a strong password" %}
                             </div>
+                            {% if userForm.password.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ userForm.password.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -118,6 +138,9 @@ outcome
                             <div class="input-group">
                                 {% render_field patientForm.age|attr:'required:true' class="input--style-5" placeholder="Enter your age" %}
                             </div>
+                            {% if patientForm.age.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ patientForm.age.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -125,39 +148,35 @@ outcome
                         <div class="name">The Item Needed</div>
                         <div class="value">
                             <div class="input-group">
-                                <div class="rs-select2 js-select-simple select--no-search">
-                                    <select name="bloodgroup" class="form-control">
-                                        <option disabled selected>Please Select</option>
-                                        <option>O+</option>
-                                        <option>O-</option>
-                                        <option>A+</option>
-                                        <option>A-</option>
-                                        <option>B+</option>
-                                        <option>B-</option>
-                                        <option>AB+</option>
-                                        <option>AB-</option>
-                                    </select>
-                                    <div class="select-dropdown"></div>
-                                </div>
+                                {% render_field patientForm.bloodgroup class="form-control" %}
                             </div>
+                            {% if patientForm.bloodgroup.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ patientForm.bloodgroup.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
                     <div class="form-row">
-                        <div class="name">Disease</div>
+                        <div class="name">Estate</div>
                         <div class="value">
                             <div class="input-group">
-                                {% render_field patientForm.disease|attr:'required:true' class="input--style-5" placeholder="Enter your disease (if any)" %}
+                                {% render_field patientForm.disease|attr:'required:true' class="input--style-5" placeholder="Enter your estate (if any)" %}
                             </div>
+                            {% if patientForm.disease.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ patientForm.disease.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
                     <div class="form-row">
-                        <div class="name">Doctor's Name</div>
+                        <div class="name">Apartment</div>
                         <div class="value">
                             <div class="input-group">
-                                {% render_field patientForm.doctorname|attr:'required:true' class="input--style-5" placeholder="Enter your doctor&#39;s name" %}
+                                {% render_field patientForm.doctorname|attr:'required:true' class="input--style-5" placeholder="Enter your apartment" %}
                             </div>
+                            {% if patientForm.doctorname.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ patientForm.doctorname.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -167,6 +186,9 @@ outcome
                             <div class="input-group">
                                 {% render_field patientForm.address|attr:'required:true' class="input--style-5" placeholder="Enter your address" %}
                             </div>
+                            {% if patientForm.address.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ patientForm.address.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -176,6 +198,9 @@ outcome
                             <div class="input-group">
                                 {% render_field patientForm.mobile|attr:'required:true' class="input--style-5" placeholder="Enter your contact number" %}
                             </div>
+                            {% if patientForm.mobile.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ patientForm.mobile.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 
@@ -185,6 +210,9 @@ outcome
                             <div class="input-group">
                                 {% render_field patientForm.profile_pic|attr:'required:true' class="input--style-5" %}
                             </div>
+                            {% if patientForm.profile_pic.errors %}
+                                <span class="text-danger" style="font-size: 12px;">{{ patientForm.profile_pic.errors.0 }}</span>
+                            {% endif %}
                         </div>
                     </div>
 

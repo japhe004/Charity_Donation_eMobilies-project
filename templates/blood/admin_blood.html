@@ -8,6 +8,64 @@
       margin-right: auto;
       margin-left: auto;
             }
+            
+        .card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+        }
+        
+        .card:hover {
+            transform: scale(1.12) translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background-color: rgba(76, 175, 80, 0.15) !important;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover .blood {
+            animation: pulse 0.6s ease;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .icon-apple { color: #e01919; }
+        .icon-helping { color: #073c39; }
+        .icon-book { color: #6d5c08; }
+        .icon-tshirt { color: #0a8972; }
+        .icon-comments { color: #34b84a; }
+        .icon-dress { color: #FF8B94; }
+        .icon-handbag { color: #352d8b; }
+        .icon-box { color: #7b4ac4; }
 </style>
 <br><br>
 <div class="container">
@@ -17,10 +75,10 @@
         <div class="card bg-light">
           <div class="card-body">
               <div class="blood">
-                  <h2>A+ <i class="fas fa-tint"></i></h2>
+                  <h2>Food <i class="fas fa-apple-alt icon-apple"></i></h2>
               </div><br><br>
               <div>
-                  {{A1.unit}}ml
+                  {{food.unit}} sacks
               </div>                            
           </div>
         </div>
@@ -29,10 +87,10 @@
           <div class="card bg-light">
               <div class="card-body">
                   <div class="blood">
-                      <h2>B+ <i class="fas fa-tint"></i></h2>
+                      <h2>Fee Support <i class="fas fa-hands-helping icon-helping"></i></h2>
                   </div><br><br>
                   <div>
-                    {{B1.unit}}ml
+                    {{fee_support.unit}} ksh
                   </div>                            
               </div>
             </div>
@@ -41,10 +99,10 @@
           <div class="card bg-light">
               <div class="card-body">
                   <div class="blood">
-                      <h2>O+ <i class="fas fa-tint"></i></h2>
+                      <h2>Books <i class="fas fa-book icon-book"></i></h2>
                   </div><br><br>
                   <div>
-                    {{O1.unit}}ml
+                    {{books.unit}} cartons
                   </div>                            
               </div>
             </div>
@@ -53,10 +111,10 @@
           <div class="card bg-light">
               <div class="card-body">
                   <div class="blood">
-                      <h2>AB+ <i class="fas fa-tint"></i></h2>
+                      <h2>Gents Clothing <i class="fas fa-tshirt icon-tshirt"></i></h2>
                   </div><br><br>
                   <div>
-                    {{AB1.unit}}ml
+                    {{gents_clothing.unit}} bales
                   </div>                            
               </div>
             </div>
@@ -68,10 +126,10 @@
         <div class="card bg-light">
           <div class="card-body">
               <div class="blood">
-                  <h2>A- <i class="fas fa-tint"></i></h2>
+                  <h2>Counselling <i class="fas fa-comments icon-comments"></i></h2>
               </div><br><br>
               <div>
-                {{A2.unit}}ml
+                {{counselling.unit}} sessions
               </div>                            
           </div>
         </div>
@@ -80,10 +138,10 @@
           <div class="card bg-light">
               <div class="card-body">
                   <div class="blood">
-                      <h2>B- <i class="fas fa-tint"></i></h2>
+                      <h2>Ladies Clothing <i class="fas fa-female icon-dress"></i></h2>
                   </div><br><br>
                   <div>
-                    {{B2.unit}}ml
+                    {{ladies_clothing.unit}} bale
                   </div>                            
               </div>
             </div>
@@ -92,10 +150,10 @@
           <div class="card bg-light">
               <div class="card-body">
                   <div class="blood">
-                      <h2>O- <i class="fas fa-tint"></i></h2>
+                      <h2>Ladies Requirements <i class="fas fa-shopping-bag icon-handbag"></i></h2>
                   </div><br><br>
                   <div>
-                    {{O2.unit}}ml
+                    {{ladies_requirements.unit}} sacks
                   </div>                            
               </div>
             </div>
@@ -104,10 +162,10 @@
           <div class="card bg-light">
               <div class="card-body">
                   <div class="blood">
-                      <h2>AB- <i class="fas fa-tint"></i></h2>
+                      <h2>Others <i class="fas fa-box icon-box"></i></h2>
                   </div><br><br>
                   <div>
-                    {{AB2.unit}}ml
+                    {{others.unit}} units
                   </div>                            
               </div>
             </div>
@@ -115,35 +173,88 @@
     </div>
 <hr>
 <br>
-<h3 class="text-center">Update Blood Unit(ml)</h3><br>
+<h3 class="text-center">Update The Item(Unit)</h3><br>
 <div class="xyz">
 
-    <form class="form-inline" method="POST">
+    <form class="form-inline" method="POST" id="updateForm">
         {% csrf_token %}
         <div class="form-group mx-sm-3 mb-6">
-
-            <select name="bloodgroup" class="form-control">
-                <option disabled="disabled" selected="selected">Choose a Blood Group</option>
-                <option>O+</option>
-                <option>O-</option>
-                <option>A+</option>
-                <option>A-</option>
-                <option>B+</option>
-                <option>B-</option>
-                <option>AB+</option>
-                <option>AB-</option>
+            <select id="itemDropdown" name="bloodgroup" class="form-control">
+                <option value="">Select Item</option>
+                <option value="Books">Books</option>
+                <option value="Food">Food</option>
+                <option value="Fee Support">Fee Support</option>
+                <option value="Ladies Requirements">Ladies Requirements</option>
+                <option value="Ladies Clothing">Ladies Clothing</option>
+                <option value="Gents Clothing">Gents Clothing</option>
+                <option value="Counselling">Counselling</option>
+                <option value="Others">Others</option>
             </select>
           </div>
         <div class="form-group mx-sm-3 mb-6">
-
-          <input type="number" class="form-control" name="unit" placeholder="*** ml">
+          <input type="number" id="unitInput" class="form-control" name="unit" placeholder="*** unit">
         </div>
-        <button type="submit" class="btn btn-primary">Update Stock</button>
+        <button type="button" class="btn btn-primary" onclick="updateStock()">Update Stock</button>
       </form>
 </div>
 
+<script>
+function updateStock() {
+    const selectedItem = document.getElementById('itemDropdown').value;
+    const quantity = document.getElementById('unitInput').value;
+    
+    if (!selectedItem || !quantity) {
+        alert('Please select an item and enter quantity');
+        return;
+    }
+    
+    // Unit mapping for display
+    const unitMapping = {
+        'Books': 'cartons',
+        'Food': 'sacks',
+        'Fee Support': 'ksh',
+        'Ladies Requirements': 'sacks',
+        'Ladies Clothing': 'bale',
+        'Gents Clothing': 'bales',
+        'Counselling': 'sessions',
+        'Others': 'units'
+    };
+    
+    // Get CSRF token
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    
+    // Send AJAX request to update without page reload
+    fetch(window.location.pathname, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': csrfToken
+        },
+        body: 'bloodgroup=' + encodeURIComponent(selectedItem) + '&unit=' + encodeURIComponent(quantity)
+    })
+    .then(response => {
+        // Update the card display immediately with the new value
+        const cards = document.querySelectorAll('.card-body');
+        cards.forEach(card => {
+            const cardText = card.textContent;
+            if (cardText.includes(selectedItem)) {
+                const unitDivs = card.querySelectorAll('div');
+                const lastDiv = unitDivs[unitDivs.length - 1];
+                lastDiv.textContent = quantity + ' ' + unitMapping[selectedItem];
+            }
+        });
+        
+        // Clear the input fields
+        document.getElementById('unitInput').value = '';
+        document.getElementById('itemDropdown').value = '';
+    })
+    .catch(error => console.error('Error:', error));
+}
+</script>
+
 
 </div>
+<br><br><br><br>
 
 
 {% endblock content %}

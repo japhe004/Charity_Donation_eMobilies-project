@@ -18,35 +18,35 @@ def home_view(request):
     print(x)
     if len(x)==0:
         blood1=models.Stock()
-        blood1.bloodgroup="A+"
+        blood1.bloodgroup="Books"
         blood1.save()
 
         blood2=models.Stock()
-        blood2.bloodgroup="A-"
+        blood2.bloodgroup="Food"
         blood2.save()
 
         blood3=models.Stock()
-        blood3.bloodgroup="B+"
+        blood3.bloodgroup="Fee Support"
         blood3.save()        
 
         blood4=models.Stock()
-        blood4.bloodgroup="B-"
+        blood4.bloodgroup="Ladies Requirements"
         blood4.save()
 
         blood5=models.Stock()
-        blood5.bloodgroup="AB+"
+        blood5.bloodgroup="Ladies Clothing"
         blood5.save()
 
         blood6=models.Stock()
-        blood6.bloodgroup="AB-"
+        blood6.bloodgroup="Gents Clothing"
         blood6.save()
 
         blood7=models.Stock()
-        blood7.bloodgroup="O+"
+        blood7.bloodgroup="Counselling"
         blood7.save()
 
         blood8=models.Stock()
-        blood8.bloodgroup="O-"
+        blood8.bloodgroup="Others"
         blood8.save()
 
     if request.user.is_authenticated:
@@ -62,54 +62,75 @@ def is_patient(user):
 
 def afterlogin_view(request):
     if is_donor(request.user):      
-        return redirect('donor/donor-dashboard')
+        return redirect('/donor/donor-dashboard')
                 
     elif is_patient(request.user):
-        return redirect('patient/patient-dashboard')
+        return redirect('/patient/patient-dashboard')
     else:
-        return redirect('admin-dashboard')
+        return redirect('/admin-dashboard')
 
 @login_required(login_url='adminlogin')
 def admin_dashboard_view(request):
     totalunit=models.Stock.objects.aggregate(Sum('unit'))
-    dict={
-
-        'A1':models.Stock.objects.get(bloodgroup="A+"),
-        'A2':models.Stock.objects.get(bloodgroup="A-"),
-        'B1':models.Stock.objects.get(bloodgroup="B+"),
-        'B2':models.Stock.objects.get(bloodgroup="B-"),
-        'AB1':models.Stock.objects.get(bloodgroup="AB+"),
-        'AB2':models.Stock.objects.get(bloodgroup="AB-"),
-        'O1':models.Stock.objects.get(bloodgroup="O+"),
-        'O2':models.Stock.objects.get(bloodgroup="O-"),
-        'totaldonors':dmodels.Donor.objects.all().count(),
-        'totalbloodunit':totalunit['unit__sum'],
-        'totalrequest':models.BloodRequest.objects.all().count(),
-        'totalapprovedrequest':models.BloodRequest.objects.all().filter(status='Approved').count()
-    }
+    total_sum = totalunit['unit__sum'] if totalunit['unit__sum'] is not None else 0
+    try:
+        dict={
+            'books':models.Stock.objects.get(bloodgroup="Books"),
+            'food':models.Stock.objects.get(bloodgroup="Food"),
+            'fee_support':models.Stock.objects.get(bloodgroup="Fee Support"),
+            'ladies_requirements':models.Stock.objects.get(bloodgroup="Ladies Requirements"),
+            'ladies_clothing':models.Stock.objects.get(bloodgroup="Ladies Clothing"),
+            'gents_clothing':models.Stock.objects.get(bloodgroup="Gents Clothing"),
+            'counselling':models.Stock.objects.get(bloodgroup="Counselling"),
+            'others':models.Stock.objects.get(bloodgroup="Others"),
+            'totaldonors':dmodels.Donor.objects.all().count(),
+            'totalbloodunit':total_sum,
+            'totalrequest':models.BloodRequest.objects.all().count(),
+            'totalapprovedrequest':models.BloodRequest.objects.all().filter(status='Approved').count()
+        }
+    except models.Stock.DoesNotExist:
+        # If stock items don't exist yet, redirect to admin-blood to set them up
+        return redirect('/admin-blood')
     return render(request,'blood/admin_dashboard.html',context=dict)
 
 @login_required(login_url='adminlogin')
 def admin_blood_view(request):
-    dict={
-        'bloodForm':forms.BloodForm(),
-        'A1':models.Stock.objects.get(bloodgroup="A+"),
-        'A2':models.Stock.objects.get(bloodgroup="A-"),
-        'B1':models.Stock.objects.get(bloodgroup="B+"),
-        'B2':models.Stock.objects.get(bloodgroup="B-"),
-        'AB1':models.Stock.objects.get(bloodgroup="AB+"),
-        'AB2':models.Stock.objects.get(bloodgroup="AB-"),
-        'O1':models.Stock.objects.get(bloodgroup="O+"),
-        'O2':models.Stock.objects.get(bloodgroup="O-"),
-    }
     if request.method=='POST':
-        bloodForm=forms.BloodForm(request.POST)
-        if bloodForm.is_valid() :        
-            bloodgroup=bloodForm.cleaned_data['bloodgroup']
-            stock=models.Stock.objects.get(bloodgroup=bloodgroup)
-            stock.unit=bloodForm.cleaned_data['unit']
-            stock.save()
+        bloodgroup = request.POST.get('bloodgroup')
+        unit = request.POST.get('unit')
+        
+        # Validate inputs
+        if bloodgroup and unit:
+            try:
+                unit = int(unit)
+                stock = models.Stock.objects.get(bloodgroup=bloodgroup)
+                stock.unit = unit
+                stock.save()
+            except (ValueError, models.Stock.DoesNotExist):
+                pass
+        
         return HttpResponseRedirect('admin-blood')
+    
+    try:
+        dict={
+            'bloodForm':forms.BloodForm(),
+            'books':models.Stock.objects.get(bloodgroup="Books"),
+            'food':models.Stock.objects.get(bloodgroup="Food"),
+            'fee_support':models.Stock.objects.get(bloodgroup="Fee Support"),
+            'ladies_requirements':models.Stock.objects.get(bloodgroup="Ladies Requirements"),
+            'ladies_clothing':models.Stock.objects.get(bloodgroup="Ladies Clothing"),
+            'gents_clothing':models.Stock.objects.get(bloodgroup="Gents Clothing"),
+            'counselling':models.Stock.objects.get(bloodgroup="Counselling"),
+            'others':models.Stock.objects.get(bloodgroup="Others"),
+        }
+    except models.Stock.DoesNotExist:
+        # Initialize stock items if they don't exist
+        stock_items = ["Books", "Food", "Fee Support", "Ladies Requirements", "Ladies Clothing", "Gents Clothing", "Counselling", "Others"]
+        for item in stock_items:
+            models.Stock.objects.get_or_create(bloodgroup=item, defaults={'unit': 0})
+        # Redirect to refresh
+        return redirect('/admin-blood')
+    
     return render(request,'blood/admin_blood.html',context=dict)
 
 
@@ -123,7 +144,7 @@ def update_donor_view(request,pk):
     donor=dmodels.Donor.objects.get(id=pk)
     user=dmodels.User.objects.get(id=donor.user_id)
     userForm=dforms.DonorUserForm(instance=user)
-    donorForm=dforms.DonorForm(request.FILES,instance=donor)
+    donorForm=dforms.DonorForm(instance=donor)
     mydict={'userForm':userForm,'donorForm':donorForm}
     if request.method=='POST':
         userForm=dforms.DonorUserForm(request.POST,instance=user)
@@ -159,7 +180,7 @@ def update_patient_view(request,pk):
     patient=pmodels.Patient.objects.get(id=pk)
     user=pmodels.User.objects.get(id=patient.user_id)
     userForm=pforms.PatientUserForm(instance=user)
-    patientForm=pforms.PatientForm(request.FILES,instance=patient)
+    patientForm=pforms.PatientForm(instance=patient)
     mydict={'userForm':userForm,'patientForm':patientForm}
     if request.method=='POST':
         userForm=pforms.PatientUserForm(request.POST,instance=user)
@@ -205,6 +226,7 @@ def update_approve_status_view(request,pk):
     message=None
     bloodgroup=req.bloodgroup
     unit=req.unit
+    
     stock=models.Stock.objects.get(bloodgroup=bloodgroup)
     if stock.unit > unit:
         stock.unit=stock.unit-unit
@@ -212,7 +234,7 @@ def update_approve_status_view(request,pk):
         req.status="Approved"
         
     else:
-        message="Stock Doest Not Have Enough Blood To Approve This Request, Only "+str(stock.unit)+" Unit Available"
+        message="Stock Does Not Have Enough Items To Approve This Request, Only "+str(stock.unit)+" Unit Available"
     req.save()
 
     requests=models.BloodRequest.objects.all().filter(status='Pending')
