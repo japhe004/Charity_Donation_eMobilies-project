@@ -3,20 +3,298 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <title></title>
+    <title>Logout - Charity Blood Donation</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.css">
     <style>
-        .logo{
-      
-  display: table;
-  margin-right: auto;
-  margin-left: auto;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #e0f2fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .logo {
+            display: table;
+            margin-right: auto;
+            margin-left: auto;
+            animation: logoFloatIn 0.8s ease-out;
+        }
+
+        .vd_content-wrapper {
+            animation: contentSlideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .panel {
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            box-shadow: 0 0 100px rgba(40, 167, 69, 0.6), 0 0 60px rgba(40, 167, 69, 0.4), 0 0 30px rgba(40, 167, 69, 0.2), 0 20px 50px rgba(0, 0, 0, 0.1);
+            border: none;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .panel:hover {
+            box-shadow: 0 0 120px rgba(40, 167, 69, 0.8), 0 0 80px rgba(40, 167, 69, 0.5), 0 0 40px rgba(40, 167, 69, 0.3), 0 25px 60px rgba(0, 0, 0, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .panel-body {
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 2;
+            min-height: auto;
+        }
+
+        .login-icon {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: iconPulseOut 3s ease-in-out infinite;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .login-icon i {
+            font-size: 5.5rem;
+            background: linear-gradient(135deg, #28a745, #1e7e34, #15b393);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 25px rgba(40, 167, 69, 0.6));
+            display: inline-block;
+            animation: iconSpinOut 6s linear infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, rgba(40, 167, 69, 0.2) 0%, rgba(40, 167, 69, 0) 70%);
+            border-radius: 50%;
+            animation: radiusGlowOut 3.5s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #0f766e;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 8px rgba(40, 167, 69, 0.2);
+            animation: headingFadeIn 0.8s ease-out 0.2s both;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        h4 {
+            color: #4b5563;
+            font-weight: 600;
+            animation: headingFadeIn 0.8s ease-out 0.4s both;
+            line-height: 1.8;
+        }
+        
+        .form-group {
+            width: 100% !important;
+            display: block !important;
+        }
+
+        .btn-primary, .btn-secondary {
+            font-weight: 800;
+            padding: 0.9rem 2.5rem !important;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 3px solid !important;
+            animation: buttonSlideIn 0.8s ease-out 0.6s both;
+            display: inline-block !important;
+            margin: 0.5rem !important;
+            min-width: 150px;
+            text-align: center;
+            visibility: visible !important;
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+        
+        @media (max-width: 768px) {
+            .btn-primary, .btn-secondary {
+                padding: 0.7rem 1.8rem;
+                font-size: 0.95rem;
+                margin: 0.4rem;
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #28a745, #1e7e34, #15b393);
+            color: white;
+            border-color: #1e7e34;
+            box-shadow: 0 8px 30px rgba(40, 167, 69, 0.5);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-6px);
+            background: linear-gradient(135deg, #34b956, #238d48, #27d3a0);
+            box-shadow: 0 20px 50px rgba(40, 167, 69, 0.8);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb, #d1d5db) !important;
+            color: #1f2937 !important;
+            border-color: #d1d5db !important;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
+            text-decoration: none !important;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-6px);
+            background: linear-gradient(135deg, #ffffff, #f3f4f6, #e5e7eb) !important;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2) !important;
+            color: #1f2937 !important;
+            text-decoration: none !important;
+        }
+        
+        .btn-secondary:visited,
+        .btn-secondary:active,
+        .btn-secondary:focus {
+            color: #1f2937 !important;
+        }
+
+        .text-center {
+            animation: contentFadeIn 0.8s ease-out 0.3s both;
+        }
+
+        .mt-3 {
+            display: flex !important;
+            justify-content: center !important;
+            gap: 1.5rem !important;
+            flex-wrap: wrap !important;
+            margin-top: 2rem !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+        
+        @media (max-width: 576px) {
+            .mt-3 {
+                flex-direction: column !important;
+                gap: 1rem !important;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        @keyframes logoFloatIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes contentSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes iconPulseOut {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes iconSpinOut {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes radiusGlowOut {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.5);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes headingFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes contentFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes buttonSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
   </head>
   <body>
     {% include "blood/navbar.html" %}
-    <br><br><br><br><br><br>
-<div class="container"> 
+    <br><br>
+<div class="container" style="padding-top: 2rem; padding-bottom: 2rem;"> 
     
     <!-- Middle Content Start -->
     
@@ -27,22 +305,21 @@
             <div class="vd_register-page">
               <div class="heading clearfix">
                 <div class="logo">
-                  <h2><img src="{% static "image/logout.png" %}" alt="logo"></h2>
+                  <h2><img src="{% static "image/logout.png" %}" alt="logo" style="max-width: 200px; height: auto;"></h2>
                 </div>
               </div>
               <div class="panel widget">
-                <div class="panel-body">
-                  <div class="login-icon"> <i class="fa fa-sign-out"></i> </div>
-                  <h1 class="font-semibold text-center" style="font-size:52px">You Have Been Logged Out</h1>
+                <div class="panel-body text-center">
+                  <div class="login-icon"> <i class="fas fa-check-circle"></i> </div>
+                  <h1>You Have Been Logged Out</h1>
                   <form class="form-horizontal" action="#" role="form">
                     <div class="form-group">
-                      <div class="col-md-12">
-                        <h4 class="text-center mgbt-xs-20">Thank you for Being with Us, have a nice time!</h4>
-                       
-
+                      <h4 style="margin-bottom: 2rem;">Thank you for being with us!<br/>Have a wonderful day ahead 🌟</h4>
+                      <div class="text-center mt-3" style="width: 100%;">
+                        <a href="/adminlogin" class="btn btn-primary"><i class="fas fa-sign-in-alt mr-2"></i>Login Again</a>
+                        <a href="/" class="btn btn-secondary"><i class="fas fa-home mr-2"></i>Home</a>
                       </div>
                     </div>
-                   
                   </form>
                 </div>
               </div>
@@ -64,8 +341,7 @@
     <!-- Middle Content End --> 
     
   </div>
-<br><br><br>
-<br><br><br>
+<br><br>
 {% include "blood/footer.html" %}
 
   </body>

@@ -7,14 +7,93 @@
 <link rel="stylesheet" href="{% static 'bootstrap/bootstrap.min.css'%}">
 <style>
 .footer {
-  
-   left: 0;
-   bottom: 0;
-   width: 100%;
-   background: #0b4e05;
-   color: white;
-   text-align: center;
-  
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #28a745 0%, #1e7e34 100%);
+  color: white;
+  text-align: center;
+  padding-top: 3rem !important;
+  box-shadow: 0 -8px 20px rgba(40, 167, 69, 0.2);
+  animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer p {
+  font-size: 15px;
+  line-height: 1.8;
+  font-weight: 500;
+  opacity: 0.95;
+  letter-spacing: 0.3px;
+  animation: fadeIn 1s ease-out 0.3s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  animation: fadeIn 1s ease-out 0.5s both;
+}
+
+.social-icons span {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  color: white;
+  font-size: 18px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+  transform: translateY(-8px) scale(1.1);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.footer-bottom {
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+  padding-top: 2rem !important;
+  margin-top: 2rem !important;
+}
+
+.footer-copyright {
+  font-size: 14px;
+  opacity: 0.85;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 </style>
 </head>
@@ -23,28 +102,26 @@
 <div class="footer">
 
   <p class="pt-3">
-
-  Your generosity helps us reach those who often go unseen—students studying on empty stomachs, young boys surviving in the streets,<br>
-   and families without basic necessities. Through your support, we are able to restore dignity, offer hope, and create opportunities for better lives.
-    
+    Your generosity helps us reach those who often go unseen—students studying on empty stomachs, young boys surviving in the streets,<br>
+    and families without basic necessities. Through your support, we are able to restore dignity, offer hope, and create opportunities for better lives.
   </p>
 
-  <p>
-<!-- Follow us on social media -->
-            <div class="social-icons">
-              <span>Follow us on: </span>
-              <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
-              <a href="https://www.twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
-              <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
-              <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-            </div>
+  <p class="py-3">
+    <div class="social-icons">
+      <span>🌟 Follow Us:</span>
+      <a href="https://www.facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="https://www.instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
   </p>
 
-    <br>
-  <p>
-    Campus Harvest — Building Brighter Futures. &copy; 2025. All rights reserved.
-    <br><br><br><br><br>
-  </p>
+  <div class="footer-bottom">
+    <p class="footer-copyright mb-4">
+      💚 Campus Harvest — Building Brighter Futures 💚<br>
+      &copy; 2025. All rights reserved.
+    </p>
+  </div>
 
 </div>
   <script src="{% static 'bootstrap/bootstrap.min.js'%}"></script>

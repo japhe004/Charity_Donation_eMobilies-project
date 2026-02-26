@@ -324,7 +324,7 @@ h6 {
 }
 
 .bg-gra-03 {
-  background: #f4f5f9; /* fallback for old browsers */
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
   /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
 }
 
@@ -604,14 +604,25 @@ input {
 }
 
 .input--style-5 {
-  background: #e5e5e5;
+  background: #f0fdf4;
   line-height: 50px;
-  -webkit-border-radius: 5px;
-  -moz-border-radius: 5px;
-  border-radius: 5px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  border-radius: 8px;
   padding: 0 22px;
   font-size: 16px;
   color: #555;
+  border: 2px solid rgba(40, 167, 69, 0.2);
+  box-shadow: 0px 4px 12px 0px rgba(40, 167, 69, 0.12), inset 0px 2px 4px rgba(40, 167, 69, 0.05);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.input--style-5:focus {
+  background: #ffffff;
+  border-color: #28a745;
+  box-shadow: 0px 8px 20px 0px rgba(40, 167, 69, 0.25), inset 0px 2px 4px rgba(40, 167, 69, 0.08);
+  outline: none;
+  color: #1e7e34;
 }
 
 .input-group-desc {
@@ -677,10 +688,13 @@ input {
 .rs-select2 .select2-container {
   width: 100% !important;
   outline: none;
-  background: #e5e5e5;
-  -webkit-border-radius: 5px;
-  -moz-border-radius: 5px;
-  border-radius: 5px;
+  background: #f0fdf4;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  border-radius: 8px;
+  border: 2px solid rgba(40, 167, 69, 0.2);
+  box-shadow: 0px 4px 12px 0px rgba(40, 167, 69, 0.12);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .rs-select2 .select2-container .select2-selection--single {
@@ -785,20 +799,34 @@ input {
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
   border-radius: 10px;
-  -webkit-box-shadow: 0px 8px 20px 0px rgba(0, 0, 0, 0.15);
-  -moz-box-shadow: 0px 8px 20px 0px rgba(0, 0, 0, 0.15);
-  box-shadow: 0px 8px 20px 0px rgba(0, 0, 0, 0.15);
+  -webkit-box-shadow: 0px 8px 20px 0px rgba(40, 167, 69, 0.25), 0px 2px 8px 0px rgba(30, 126, 52, 0.15);
+  -moz-box-shadow: 0px 8px 20px 0px rgba(40, 167, 69, 0.25), 0px 2px 8px 0px rgba(30, 126, 52, 0.15);
+  box-shadow: 0px 8px 20px 0px rgba(40, 167, 69, 0.25), 0px 2px 8px 0px rgba(30, 126, 52, 0.15);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-5:hover {
+  -webkit-box-shadow: 0px 15px 40px 0px rgba(40, 167, 69, 0.35), 0px 4px 12px 0px rgba(30, 126, 52, 0.2);
+  -moz-box-shadow: 0px 15px 40px 0px rgba(40, 167, 69, 0.35), 0px 4px 12px 0px rgba(30, 126, 52, 0.2);
+  box-shadow: 0px 15px 40px 0px rgba(40, 167, 69, 0.35), 0px 4px 12px 0px rgba(30, 126, 52, 0.2);
+  transform: translateY(-8px);
 }
 
 .card-5 .card-heading {
   padding: 20px 0;
-  background: #1a1a1a;
+  background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
   -webkit-border-top-left-radius: 10px;
   -moz-border-radius-topleft: 10px;
   border-top-left-radius: 10px;
   -webkit-border-top-right-radius: 10px;
   -moz-border-radius-topright: 10px;
   border-top-right-radius: 10px;
+}
+
+.card-5 .card-heading .title {
+  color: white;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .card-5 .card-body {
@@ -811,4 +839,69 @@ input {
     padding: 40px 30px;
     padding-bottom: 50px;
   }
+}
+
+/* Greenish Shadow Effects for Forms & Buttons */
+.btn-success {
+  background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%) !important;
+  border: none !important;
+  box-shadow: 0px 6px 16px rgba(40, 167, 69, 0.3) !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.btn-success:hover {
+  box-shadow: 0px 12px 28px rgba(40, 167, 69, 0.45) !important;
+  transform: translateY(-4px) !important;
+}
+
+.btn-success:active {
+  box-shadow: 0px 4px 12px rgba(40, 167, 69, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+.btn-outline-dark {
+  box-shadow: 0px 4px 8px rgba(40, 167, 69, 0.15) !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.btn-outline-dark:hover {
+  box-shadow: 0px 8px 16px rgba(40, 167, 69, 0.3) !important;
+}
+
+textarea.form-control {
+  background: #f0fdf4;
+  border: 2px solid rgba(40, 167, 69, 0.2) !important;
+  box-shadow: 0px 4px 12px rgba(40, 167, 69, 0.12) !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  resize: vertical;
+}
+
+textarea.form-control:focus {
+  background: #ffffff;
+  border-color: #28a745 !important;
+  box-shadow: 0px 8px 20px rgba(40, 167, 69, 0.25) !important;
+  outline: none;
+  color: #1e7e34;
+}
+
+.form-control {
+  background: #f0fdf4;
+  border: 2px solid rgba(40, 167, 69, 0.2) !important;
+  box-shadow: 0px 4px 12px rgba(40, 167, 69, 0.12) !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: #555;
+}
+
+.form-control:focus {
+  background: #ffffff;
+  border-color: #28a745 !important;
+  box-shadow: 0px 8px 20px rgba(40, 167, 69, 0.25) !important;
+  outline: none;
+  color: #1e7e34;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
 }

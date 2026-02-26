@@ -10,6 +10,10 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
+            background: white !important;
+            border: none !important;
+            box-shadow: 0px 8px 20px 0px rgba(40, 167, 69, 0.25), 0px 2px 8px 0px rgba(30, 126, 52, 0.15) !important;
+            border-radius: 15px !important;
         }
         
         .card::before {
@@ -19,15 +23,15 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(40, 167, 69, 0.15), transparent);
             transition: left 0.6s ease;
             z-index: 1;
         }
         
         .card:hover {
-            transform: scale(1.12) translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            background-color: rgba(76, 175, 80, 0.15) !important;
+            transform: scale(1.08) translateY(-10px);
+            box-shadow: 0px 15px 40px rgba(40, 167, 69, 0.35), 0px 4px 12px rgba(30, 126, 52, 0.2) !important;
+            background-color: white !important;
         }
         
         .card:hover::before {

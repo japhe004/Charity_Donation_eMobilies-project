@@ -8,10 +8,15 @@ from django.conf import settings
 from datetime import date, timedelta
 from django.core.mail import send_mail
 from django.contrib.auth.models import User
+from django.contrib.auth import logout as auth_logout
 from donor import models as dmodels
 from patient import models as pmodels
 from donor import forms as dforms
 from patient import forms as pforms
+
+def logout_view(request):
+    auth_logout(request)
+    return render(request, 'blood/logout.html')
 
 def home_view(request):
     x=models.Stock.objects.all()
